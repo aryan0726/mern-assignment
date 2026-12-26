@@ -22,10 +22,31 @@ export async function overview(id, days) {
   ]);
   const byStatus = toMap(dep.status);
   const { success = 0, failed = 0 } = byStatus;
+  // Build a map of serviceId -> state, defaulting to 'healthy'
+  const stateMap = new Map();
+  for (const s of services) {
+    stateMap.set(s._id.toString(), 'healthy');
+  }
+
+  // Process unresolved incidents to set final states
+  for (const incident of unresolved) {
+    const key = incident.serviceId.toString();
+    if (incident.severity === 'critical') {
+      stateMap.set(key, 'down');
+    } else {
+      // non-critical severity
+      const currentState = stateMap.get(key);
+      if (currentState !== 'down') {
+        stateMap.set(key, 'degraded');
+      }
+    }
+  }
+
+  // Build health array using the map
   const health = services.map((s) => {
-    const levels = unresolved.filter((i) => i.serviceId.equals(s._id)).map((i) => i.severity);
-    const state = levels.includes('critical') ? 'down' : levels.length ? 'degraded' : 'healthy';
-    return { id: s._id, name: s.name, state };
+    const key = s._id.toString();
+    const state = stateMap.get(key);
+    return { id: s._id, name: s.name, state: state ?? 'healthy' };
   });
   return {
     totalServices: services.length,
