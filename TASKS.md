@@ -1,0 +1,11 @@
+# DeployTrack tasks
+- [x] Server setup, auth, validation, error handling
+- [x] Services API (create, list, view, edit, archive)
+- [x] Deployments API (create, list, status transitions)
+- [x] Rollback, incidents, analytics, activity log, search and filters
+- [x] DB integration tests (core flows; failed login, logout, date filters pending)
+- [x] React core: auth, overview, services, deployments, incidents
+- [x] Detail, analytics and activity pages; rollback and notes UI
+- [x] Seed data, root scripts, README
+- [ ] ESLint, Prettier, remaining docs
+- [ ] Code0 activities (to be done by me)
